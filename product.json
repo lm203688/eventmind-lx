@@ -1,0 +1,52 @@
+{
+  "name": "EventMind",
+  "shortName": "EventMind",
+  "tagline": "Wedding and event planning",
+  "description": "Compare vendors side by side, split your budget by category, and let your own AI key draft invitation copy, a checklist or a timeline. One event at a time; one-time buyout, no subscription. Nothing leaves your device except the AI request you send with your own key.",
+  "theme": "#c2410c",
+  "category": "Lifestyle",
+  "price": "19.99",
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "calendar",
+  "domain": "eventmind.com",
+  "free": { "text": "up to 5 vendors per month", "aiLimit": "up to 10 AI generations per month" },
+  "pro": { "text": "Everything in Free, no monthly limits (manage many events)", "price": "$19.99 once" },
+  "features": [
+    "Vendor comparison: score and compare venues, caterers, photographers, florists and more side by side",
+    "Budget split by category with a spent-vs-plan view",
+    "BYOK event copy: invitation text, a checklist or a day-of timeline from your own key",
+    "Local tasks and notes per vendor",
+    "Export vendors and budget as CSV",
+    "Local history of vendors, budget and tasks (IndexedDB)"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "Local by default (IndexedDB)" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
+    { "label": "Vendors", "value": "Compare by score + quote, no commission or referral" },
+    { "label": "Export", "value": "CSV vendors + budget" },
+    { "label": "Price", "value": "$19.99 one-time (Pro); Free tier with soft monthly limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "EventMind vs free planning sites",
+    "headers": ["EventMind", "Free vendor-directory planner"],
+    "rows": [
+      ["$19.99 once, no subscription", "Free, but monetised by vendor commissions / lead-gen"],
+      ["Local-first: your plan stays on your device", "Cloud account + vendor lead-sharing"]
+    ]
+  },
+  "faq": [
+    { "q": "Does it book or take a commission from vendors?", "a": "No. v1 is a local planning tool: you add vendors, compare them and plan a budget. We never take a referral fee or pass your data to vendors." },
+    { "q": "Is it a subscription?", "a": "No. It is a one-time buyout. Pro lets you manage many events; the Free tier has soft monthly limits." },
+    { "q": "Does it provide offline services (catering, venue booking)?", "a": "No. v1 does not offer services or bookings; it is a comparison and planning tool." },
+    { "q": "Where is my data stored?", "a": "On your device in IndexedDB. Nothing is uploaded to us; the AI reads only the copy you choose, directly from your browser to your provider." },
+    { "q": "What does Pro cost?", "a": "$19.99 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + local-first event planning that keeps your vendor list and budget on your device, without vendor commissions, lead-sharing or a subscription.",
+  "keywords": ["wedding", "event", "planning", "vendor", "comparison", "budget", "checklist", "timeline", "local", "privacy"],
+  "jsonldType": "SoftwareApplication",
+  "social": "EventMind: local-first event planning, $19.99 once, your plan stays on your device.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": []
+}
