@@ -313,4 +313,6 @@ export function makeEventMind(config, ctx) {
     renderBudget(el);
     renderTasks(el);
   }
+
+  return { listVendors, addVendor, removeVendor, listBudget, setBudget, removeBudget, listTasks, addTask, toggleTask, removeTask, generate, exportCsv, renderLimits, renderVendors, renderBudget, renderTasks, render };
 }
