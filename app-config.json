@@ -1,6 +1,15 @@
 {
   "name": "EventMind",
-  "modules": ["db", "stats", "csv-export", "gemini-extract", "settings", "limit", "events"],
+  "modules": [
+    "pro",
+    "db",
+    "stats",
+    "csv-export",
+    "gemini-extract",
+    "settings",
+    "limit",
+    "events"
+  ],
   "primaryTab": "events",
   "modulesCfg": {
     "db": {
@@ -12,7 +21,10 @@
           "keyPath": "id",
           "autoIncrement": true,
           "indexes": [
-            { "name": "category", "keyPath": "category" }
+            {
+              "name": "category",
+              "keyPath": "category"
+            }
           ]
         },
         {
@@ -20,7 +32,11 @@
           "keyPath": "id",
           "autoIncrement": true,
           "indexes": [
-            { "name": "category", "keyPath": "category", "unique": true }
+            {
+              "name": "category",
+              "keyPath": "category",
+              "unique": true
+            }
           ]
         },
         {
@@ -28,7 +44,10 @@
           "keyPath": "id",
           "autoIncrement": true,
           "indexes": [
-            { "name": "due", "keyPath": "due" }
+            {
+              "name": "due",
+              "keyPath": "due"
+            }
           ]
         }
       ]
@@ -36,13 +55,36 @@
     "stats": {
       "source": "vendors",
       "metrics": [
-        { "key": "count", "label": "Vendors", "op": "count" },
-        { "key": "planned", "label": "Planned", "op": "sum", "field": "quote" }
+        {
+          "key": "count",
+          "label": "Vendors",
+          "op": "count"
+        },
+        {
+          "key": "planned",
+          "label": "Planned",
+          "op": "sum",
+          "field": "quote"
+        }
       ],
-      "table": { "title": "By category", "columns": ["Category", "Count"], "rows": "cat", "groupBy": "category" }
+      "table": {
+        "title": "By category",
+        "columns": [
+          "Category",
+          "Count"
+        ],
+        "rows": "cat",
+        "groupBy": "category"
+      }
     },
     "csv-export": {
-      "columns": ["category", "name", "quote", "score", "notes"],
+      "columns": [
+        "category",
+        "name",
+        "quote",
+        "score",
+        "notes"
+      ],
       "source": "vendors",
       "fileName": "eventmind-vendors.csv",
       "jsonFileName": "eventmind-vendors.json"
@@ -50,16 +92,34 @@
     "settings": {
       "storageKey": "eventmind_ai_key",
       "providers": [
-        { "id": "gemini", "label": "Gemini", "supported": true },
-        { "id": "openai", "label": "OpenAI", "supported": false },
-        { "id": "anthropic", "label": "Anthropic", "supported": false }
+        {
+          "id": "gemini",
+          "label": "Gemini",
+          "supported": true
+        },
+        {
+          "id": "openai",
+          "label": "OpenAI",
+          "supported": false
+        },
+        {
+          "id": "anthropic",
+          "label": "Anthropic",
+          "supported": false
+        }
       ]
     },
-    "limit": { "prefix": "eventmind_ai_", "max": 20 }
+    "limit": {
+      "prefix": "eventmind_ai_",
+      "max": 20
+    }
   },
   "ai": {
     "prompt": "You are an event planning assistant. Given an event brief and a task (invitation copy, checklist or day-of timeline), write useful text. Respond with JSON only: {\"title\": string, \"body\": string}. JSON only.",
-    "required": ["title", "body"],
+    "required": [
+      "title",
+      "body"
+    ],
     "mock": {
       "title": "Invitation",
       "body": "You are invited to celebrate with us. Join us for the ceremony and reception on the date. Please RSVP."
@@ -69,5 +129,8 @@
     "name": "EventMind",
     "body": "<p>EventMind is a local-first wedding and event planning tool. Compare vendors, split a budget, and draft invitation copy with your own key. No servers, no accounts, no telemetry — all data stays on your device.</p><h3>AI</h3><p>Event copy uses a bring-your-own-key model: requests go directly from your browser to Gemini. We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>Free plan allows up to 5 vendors and 20 AI generations per month (soft limit). Pro removes the limits.</p>"
   },
-  "vendorFsrs": false
+  "vendorFsrs": false,
+  "buyoutLink": "https://snapmark-t3-checkout.pages.dev/?priceId=pri_01m9s32fj6p6d1qp1qfqcsy5ph",
+  "proKey": "eventmind",
+  "proPrice": "19.99"
 }
