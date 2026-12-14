@@ -45,7 +45,7 @@ export function makeEventMind(config, ctx) {
     const name = String(rec.name || '').trim();
     if (!name) return { ok: false, error: 'Enter a vendor name.' };
     if (Number(vendorLimit.remaining()) <= 0) {
-      return { ok: false, error: 'Vendor limit reached for this month (up to ' + vendorLimit.max + '). Pro removes the limit \u2014 coming soon.' };
+      return { ok: false, error: 'Vendor limit reached for this month (up to ' + vendorLimit.max + '). Pro removes the limit.' };
     }
     const row = {
       category: CATS.includes(rec.category) ? rec.category : 'Other',
@@ -118,8 +118,8 @@ export function makeEventMind(config, ctx) {
     if (!ctx.settings || !ctx.gemini) return { ok: false, error: 'AI is not configured.' };
     const key = ctx.settings.getKey() || '';
     if (!key) return { ok: false, error: 'No API key. Add your key in settings.' };
-    if (!aiLimit.canUse()) {
-      return { ok: false, error: 'AI limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit \u2014 coming soon.' };
+    if (!ctx.pro.isPro() && !aiLimit.canUse()) {
+      return { ok: false, error: 'AI limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit.' };
     }
     const vendors = await listVendors();
     const vendorLine = vendors.length
@@ -215,7 +215,7 @@ export function makeEventMind(config, ctx) {
       '<div class="panel narrow">' +
         '<h2>Plan</h2>' +
         '<div class="row between"><p class="muted small" data-x="limits"></p>' +
-        '<button class="ghost" data-x="upgrade" disabled title="Paddle checkout is configured at release">Upgrade to Pro ($19.99) \u2014 coming soon</button></div>' +
+        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($19.99)</button></div>' +
       '</div>' +
       '<div class="panel narrow add-form">' +
         '<h3>Add vendor</h3>' +
@@ -263,6 +263,8 @@ export function makeEventMind(config, ctx) {
       '<div class="panel narrow"><h3>Vendors</h3><div data-x="vendors"></div></div>';
 
     const q = (x) => el.querySelector('[data-x="' + x + '"]');
+    const upgradeBtn = el.querySelector('[data-x="upgrade"]');
+    if (upgradeBtn) upgradeBtn.addEventListener('click', () => ctx.pro && ctx.pro.openCheckout());
 
     q('vadd').addEventListener('click', async () => {
       const status = q('vstatus');
